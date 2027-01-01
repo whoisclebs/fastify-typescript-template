@@ -1,22 +1,17 @@
 {
-	"compilerOptions": {
-		"outDir": "dist",
-		"rootDir": "./",
-		"lib": ["esnext"],
-		"target": "esnext",
-		"module": "CommonJS",
-		"sourceMap": true,
-		"skipLibCheck": true,
-		"forceConsistentCasingInFileNames": true,
-		"strict": true,
-		"moduleResolution": "node",
-		"esModuleInterop": true,
-		"baseUrl": "./",
-		"paths": {
-			"@/*": ["src/*"],
-			"@/tests/*": ["tests/*"]
-		}
-	},
-	"exclude": ["dist", "node_modules"],
-	"include": ["src/**/*"]
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    // Node.js runs the sources by removing the types, so only syntax it can remove is allowed.
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src"]
 }

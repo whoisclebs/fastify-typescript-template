@@ -1,45 +1,35 @@
 {
-	"name": "fastify_template",
-	"version": "0.0.1",
-	"main": "src/main/index.ts",
-	"scripts": {
-		"build": "tsup",
-		"lint": "biome check .",
-		"lint:fix": "biome format . --write",
-		"test": "jest --passWithNoTests --no-cache --runInBand",
-		"test:coverage": "npm test -- --coverage",
-		"test:watch": "npm test -- --watch",
-		"test:staged": "npm test -- --findRelatedTests",
-		"prepare": "husky install && chmod ug+x .husky/*",
-		"commit:lint": "commitlint --edit",
-		"start": "tsup src/main/index.ts --format cjs,esm --dts --clean --watch --onSuccess \"node build/index.js\""
-	},
-	"keywords": ["typescript", "fastify", "template"],
-	"author": "whoisclebs",
-	"license": "MIT",
-	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
-		"@commitlint/cli": "^19.8.1",
-		"@commitlint/config-conventional": "^19.8.1",
-		"@types/jest": "^30.0.0",
-		"@types/node": "^25.0.1",
-		"husky": "^9.1.7",
-		"jest": "^30.0.5",
-		"lint-staged": "^16.0.0",
-		"ts-jest": "^29.0.3",
-		"tsup": "^8.4.0",
-		"typescript": "^5.8.3"
-	},
-	"dependencies": {
-		"@fastify/compress": "^8.0.1",
-		"@fastify/cors": "^11.0.1",
-		"@fastify/helmet": "^13.0.1",
-		"@fastify/rate-limit": "^10.3.0",
-		"dotenv": "^16.5.0",
-		"fastify": "^5.12.5",
-		"fastify-plugin": "^5.0.1",
-		"pino": "^10.1.0",
-		"ts-node": "^10.9.1",
-		"zod": "^4.6.6"
-	}
+  "name": "my-project",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Describe your API in one sentence.",
+  "license": "MIT",
+  "repository": "github:whoisclebs/fastify-typescript-template",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "format": "biome check --write .",
+    "lint": "biome ci .",
+    "start": "node dist/server.js",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fastify/compress": "^9.4.3",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.1",
+    "fastify": "^5.12.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.2"
+  }
 }

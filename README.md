@@ -1,97 +1,73 @@
-# Fastify TypeScript Starter Template
+<p align="center">
+  <a href="https://whoisclebs.com/en/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".template/logo-dark.svg">
+    <img src=".template/logo-light.svg" width="260" alt="whoisclebs">
+  </picture></a>
+</p>
 
-A robust and production-ready starter template for developing APIs using **Fastify** and **TypeScript**. This setup includes comprehensive tooling for linting, formatting, commit message validation, and strict environment management.
+<h1 align="center">Fastify TypeScript template</h1>
 
-## 🚀 Features
+<p align="center"><strong>Start a REST API with Fastify 5 and TypeScript, with secure defaults and a working container.</strong></p>
 
-- **Fastify** – High-performance web framework
-- **TypeScript** – Enhanced type safety and maintainability
-- **Environment Variables** – Strict validation with **Zod**
-- **Linting & Formatting** – Automated checks with **Biome**
-- **Commit Management** – Enforced commit standards via **Commitlint** and **Husky**
+<p align="center">
+  <a href="https://github.com/whoisclebs/fastify-typescript-template/actions/workflows/ci.yml"><img src="https://github.com/whoisclebs/fastify-typescript-template/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2256A5" alt="MIT license"></a>
+</p>
 
-### 🔌 Integrated Fastify Plugins
+<p align="center">
+  <a href="https://github.com/new?template_owner=whoisclebs&template_name=fastify-typescript-template"><strong>Use this template</strong></a> · <a href="#start">Start</a> · <a href="#what-you-get">What you get</a> · <a href=".template/GUIDE.md">Guide</a> · <a href="https://github.com/whoisclebs/open-source-templates">Other stacks</a>
+</p>
 
-- **@fastify/rate-limit** – Controls the request rate per client
-- **@fastify/helmet** – Security headers management
-- **@fastify/cors** – Manages Cross-Origin Resource Sharing
-- **@fastify/compress** – Compresses HTTP responses automatically
+## Start
 
-## 📁 Project Structure
+You need [Node.js 24](https://nodejs.org/) or later. Create the repository with the button above or with the [GitHub CLI](https://cli.github.com/):
 
-```
-├── .husky/
-│   └── commit-msg          # Husky hook for commitlint
-├── .biome.json              # Biome linting configuration
-├── commitlint.config.js     # Commitlint configuration
-├── jest.config.js           # Jest testing configuration
-├── tsconfig.json            # TypeScript compiler options
-├── tsup.config.ts           # TSUP bundler configuration
-├── package.json
-├── src/
-│   ├── main/
-│   │   ├── config/
-│   │   │   ├── app.ts
-│   │   │   └── env.ts
-│   │   ├── plugins/
-│   │   │   ├── cors.ts
-│   │   │   ├── helmet.ts
-│   │   │   ├── rate-limit.ts
-│   │   │   ├── compress.ts
-│   │   │   └── env.ts
-│   │   ├── index.ts             # Application entrypoint
-│   │   └── fastify.d.ts         # Fastify instance extensions
-│   └── tests/                   # Jest tests
-└── README.md
+```sh
+gh repo create my-app --public --clone --template whoisclebs/fastify-typescript-template
+cd my-app
+sh scripts/setup.sh
 ```
 
-## 🛠️ Getting Started
+The [setup script](scripts/setup.sh) renames the example, replaces this README with one for your project and deletes itself. On Windows, run it in Git Bash. Then try the project:
 
-### Installation
-
-Clone the repository and install dependencies:
-
-```bash
-git clone https://github.com/whoisclebs/fastify_template.git my-fastify-app
-cd my-fastify-app
-npm install
+```sh
+npm ci
+cp .env.example .env
+npm run dev
+curl http://localhost:3000/greetings/Ada
 ```
 
-### Environment Setup
+Commit, push and run `sh scripts/github-settings.sh` to turn on the GitHub settings that a template cannot copy.
 
-Create a `.env` file:
+## What you get
 
-```env
-PORT=3000
-DATABASE_URL=your-database-url
+- **Secure defaults:** Helmet, a rate limit, and CORS closed until you list the origins.
+- **Configuration checked at startup** with Zod. A wrong variable stops the process and is named in the error.
+- **Tests without a port**, through `inject` and the Node.js test runner.
+- **A container without root**, for x86-64 and Arm64, that waits for open requests before it stops.
 
-# Rate limit configuration
-RATE_LIMIT_MAX=100
-RATE_LIMIT_TIME_WINDOW=60000
-```
+## Ready for contributors
 
-### Common NPM Scripts
+- **A clear way in:** [contribution guide](CONTRIBUTING.md), [development guide](docs/development.md), forms for bugs, ideas and questions, and a welcome on the first pull request.
+- **Clear rules:** [governance](GOVERNANCE.md), [roadmap](ROADMAP.md), [code of conduct](CODE_OF_CONDUCT.md) and [private security reports](SECURITY.md).
+- **Less work for you:** [Release Please](https://github.com/googleapis/release-please) writes the version and the changelog from the pull request titles, Dependabot groups the updates and `main` is protected.
+- **Instructions for coding agents** in [AGENTS.md](AGENTS.md).
 
-- `npm run build` – Build the project using TSUP.
-- `npm run start` – Run the project with watch mode and auto-reload.
-- `npm run lint` – Run linting and formatting checks using Biome.
-- `npm run commit` – Run Commitlint interactively through Husky.
-- `npm run test` – Execute Jest test suite.
+The [guide](.template/GUIDE.md) explains each workflow and the choices you may want to change.
 
-## 📌 Commit Guidelines
+## Layout
 
-This project uses the **Conventional Commits** specification. Husky and Commitlint will ensure adherence.
+| Path | What it is |
+| --- | --- |
+| `src/server.ts` | Opens the port and handles the shutdown |
+| `src/app.ts` | Plugins and routes, without opening a port |
+| `src/env.ts` | Environment variables and their limits |
+| `src/routes/` | One file per resource |
 
-Example:
+## Contribute
 
-```bash
-feat(api): add user registration endpoint
-```
+Found a better default? [Open an issue](https://github.com/whoisclebs/fastify-typescript-template/issues/new/choose) or read the [contribution guide](CONTRIBUTING.md). Files shared by every stack live in [open-source-templates](https://github.com/whoisclebs/open-source-templates).
 
-## 🤝 Contributing
+## License
 
-Contributions are warmly welcomed. Ensure your commits follow Conventional Commit standards and pass all linting and tests.
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
+[MIT](LICENSE). Projects created from this template can use any license.

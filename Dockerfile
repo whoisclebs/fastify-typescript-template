@@ -1,33 +1,17 @@
-# ═══════════════════════ Builder ═══════════════════════
-FROM node:22-alpine3.20 AS builder
-
+FROM node:24-alpine AS build
 WORKDIR /app
-
-COPY package.json package-lock.json tsconfig.json tsup.config.ts ./
-RUN npm ci
-
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
-RUN npm run build
+RUN npm run build && npm prune --omit=dev --ignore-scripts
 
-ARG PRE_DEPLOY_CMD=""
-RUN if [ -n "$PRE_DEPLOY_CMD" ]; then sh -c "$PRE_DEPLOY_CMD"; fi
-
-RUN npm prune --production
-
-# ═══════════════════════ Runtime ═══════════════════════
-FROM node:22-alpine3.20 AS runner
-
+FROM node:24-alpine
 WORKDIR /app
-
-RUN addgroup -S app && adduser -S app -G app
-
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-
-USER app
-
-ARG PORT=3000
-ENV PORT=${PORT}
-EXPOSE ${PORT}
-
-CMD ["node", "build/index.js"]
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
+COPY --from=build /app/package.json ./
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+USER node
+EXPOSE 3000
+CMD ["node", "dist/server.js"]
